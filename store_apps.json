@@ -3,6 +3,8 @@
     "name": "SAGOR AI",
     "version": "v2.6.1",
     "category": "AI Assistant",
+    "description": "Smart Voice, Screen Vision & Built-in App Studio",
+    "icon": "./icons/sagor-ai.svg",
     "apkUrl": "https://github.com/lxariyan01608872287-dotcom/SagorAI-Updates/releases/latest/download/SagorAI.apk"
   }
 ]
