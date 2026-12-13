@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAGOR App Store — Official Android APK Download Hub</title>
+  <meta name="description" content="SAGOR App Store — Official Android APK distribution hub by SK SAGOR. Download verified Android apps directly from Chrome." />
+  <meta name="keywords" content="SAGOR App Store, Sagor Store, Sagor AI APK, Android APK Download, SK SAGOR" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lxariyan01608872287-dotcom.github.io/SagorStore/" />
+  <meta property="og:title" content="SAGOR App Store" />
+  <meta property="og:description" content="Official Android APK Download Hub by SK SAGOR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lxariyan01608872287-dotcom.github.io/SagorStore/" />
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #070d19; color: #e5eefb; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    h1 { font-size: 22px; margin: 0; color: #38bdf8; }
+    input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid #1e293b; background: #0f172a; color: #fff; margin-bottom: 16px; font-size: 15px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .meta h2 { margin: 0 0 4px; font-size: 17px; }
+    .meta p { margin: 0; font-size: 13px; color: #94a3b8; }
+    .btn { background: #0ea5e9; color: #04101d; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 10px; white-space: nowrap; font-size: 14px; }
+    .empty { text-align: center; padding: 40px 16px; color: #94a3b8; border: 1px dashed #1e293b; border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>SAGOR App Store</h1>
+      <span style="font-size:12px;color:#38bdf8;">Public APK Hub</span>
+    </header>
+    <input id="q" type="search" placeholder="অ্যাপ খুঁজুন..." oninput="render()" />
+    <div id="list" class="empty">লোড হচ্ছে...</div>
+  </div>
+  <script>
+    let apps = [];
+    async function load() {
+      try {
+        const res = await fetch('./store_apps.json?t=' + Date.now());
+        apps = res.ok ? await res.json() : [];
+      } catch (e) { apps = []; }
+      render();
+    }
+    function render() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const box = document.getElementById('list');
+      const filtered = (Array.isArray(apps) ? apps : []).filter(a =>
+        !q || (a.name || a.title || '').toLowerCase().includes(q) || (a.category || '').toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        box.className = 'empty';
+        box.textContent = 'এখনো কোনো অ্যাপ আপলোড করা হয়নি।';
+        return;
+      }
+      box.className = '';
+      box.innerHTML = filtered.map(a => `
+        <div class="card">
+          <div class="meta">
+            <h2>${a.name || a.title || 'App'}</h2>
+            <p>${a.version || 'v1.0'} • ${a.category || 'Tools'}</p>
+          </div>
+          <a class="btn" href="${a.apkUrl || a.url || '#'}" target="_blank" rel="noopener">Download APK</a>
+        </div>
+      `).join('');
+    }
+    load();
+  </script>
+</body>
+</html>
