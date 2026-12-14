@@ -6,5 +6,13 @@
     "description": "Smart Voice, Screen Vision & Built-in App Studio",
     "icon": "./icons/sagor-ai.png",
     "apkUrl": "https://github.com/lxariyan01608872287-dotcom/SagorAI-Updates/releases/latest/download/SagorAI.apk"
+  },
+  {
+    "name": "SAGOR • FF PRO PANEL",
+    "version": "v1.0",
+    "category": "Gaming Tool",
+    "description": "Free Fire Sensitivity, FPS & Performance Optimizer",
+    "icon": "./icons/sagor-ai.png",
+    "apkUrl": "https://github.com/lxariyan01608872287-dotcom/SagorAPK-Builder/releases/download/app-sagor_ff_pro_p_63754/sagor_ff_pro_p_63754.apk"
   }
 ]
