@@ -13,6 +13,6 @@
     "category": "Gaming Tool",
     "description": "Free Fire Sensitivity, FPS & Performance Optimizer",
     "icon": "./icons/ff-pro.png",
-    "apkUrl": "https://github.com/lxariyan01608872287-dotcom/SagorAPK-Builder/releases/download/app-sagor_ff_pro_p_63754/sagor_ff_pro_p_63754.apk"
+    "apkUrl": "./apks/ff-pro-panel.apk"
   }
 ]
