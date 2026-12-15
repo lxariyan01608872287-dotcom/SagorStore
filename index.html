@@ -48,9 +48,9 @@
       const f=(Array.isArray(apps)?apps:[]).filter(a=>!q||(a.name||a.title||'').toLowerCase().includes(q)||(a.category||'').toLowerCase().includes(q));
       if(!f.length){box.className='empty';box.textContent='এখনো কোনো অ্যাপ আপলোড করা হয়নি।';return;}
       box.className='';
-      box.innerHTML=f.map(a=>`<div class="card"><div class="left"><img class="icon" src="${a.icon||'./icons/sagor-ai.svg'}" alt="${a.name||'App'}" onerror="this.src='./icons/sagor-ai.svg'"/><div class="meta"><h2>${a.name||a.title||'App'}</h2><p>${a.version||'v1.0'} • ${a.category||'Tools'}</p>${a.description?`<p class="desc">${a.description}</p>`:''}</div></div><a class="btn" href="${a.apkUrl||a.url||'#'}" download>Download APK</a></div>`).join('');
+      box.innerHTML=f.map(a=>`<div class="card"><div class="left"><img class="icon" src="${a.icon||'./icons/sagor-ai.svg'}" alt="${a.name||'App'}" onerror="this.src='./icons/sagor-ai.svg'"/><div class="meta"><h2>${a.name||a.title||'App'}</h2><p>${a.version||'v1.0'} • ${a.category||'Tools'}</p>${a.description?`<p class="desc">${a.description}</p>`:''}</div></div><a class="btn" href="${a.apkUrl||a.url||'#'}" download onclick="return dlApk(event,this.href)">Download APK</a></div>`).join('');
     }
     load();
-  </script>
+  const isAnd=/Android/i.test(navigator.userAgent),isInApp=/Telegram|imo|FBAN|FBAV|Instagram|Line|MicroMessenger|; wv\)/i.test(navigator.userAgent);if(isAnd&&isInApp){const b=document.createElement("div");b.style.cssText="background:#0ea5e9;color:#fff;padding:10px 14px;text-align:center;font-size:13px;font-weight:600;";b.innerHTML="সরাসরি ডাউনলোডের জন্য <a href=\"intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;end\" style=\"color:#fff;text-decoration:underline;margin-left:4px;\">Chrome-এ ওপেন করুন</a>";document.body.prepend(b);}function dlApk(e,u){if(!u||u==="#")return true;if(isAnd&&isInApp){e.preventDefault();const c=u.replace(/^https?:\/\//,"");location.href="intent://"+c+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(u)+";end";return false;}return true;}</script>
 </body>
 </html>
