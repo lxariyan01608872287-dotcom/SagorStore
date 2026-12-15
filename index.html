@@ -48,7 +48,7 @@
       const f=(Array.isArray(apps)?apps:[]).filter(a=>!q||(a.name||a.title||'').toLowerCase().includes(q)||(a.category||'').toLowerCase().includes(q));
       if(!f.length){box.className='empty';box.textContent='এখনো কোনো অ্যাপ আপলোড করা হয়নি।';return;}
       box.className='';
-      box.innerHTML=f.map(a=>`<div class="card"><div class="left"><img class="icon" src="${a.icon||'./icons/sagor-ai.svg'}" alt="${a.name||'App'}" onerror="this.src='./icons/sagor-ai.svg'"/><div class="meta"><h2>${a.name||a.title||'App'}</h2><p>${a.version||'v1.0'} • ${a.category||'Tools'}</p>${a.description?`<p class="desc">${a.description}</p>`:''}</div></div><a class="btn" href="${a.apkUrl||a.url||'#'}" download target="_blank" rel="noopener">Download APK</a></div>`).join('');
+      box.innerHTML=f.map(a=>`<div class="card"><div class="left"><img class="icon" src="${a.icon||'./icons/sagor-ai.svg'}" alt="${a.name||'App'}" onerror="this.src='./icons/sagor-ai.svg'"/><div class="meta"><h2>${a.name||a.title||'App'}</h2><p>${a.version||'v1.0'} • ${a.category||'Tools'}</p>${a.description?`<p class="desc">${a.description}</p>`:''}</div></div><a class="btn" href="${a.apkUrl||a.url||'#'}" download>Download APK</a></div>`).join('');
     }
     load();
   </script>
