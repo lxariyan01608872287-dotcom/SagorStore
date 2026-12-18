@@ -1,11 +1,19 @@
 [
   {
     "name": "SAGOR AI",
-    "version": "v2.8.3",
+    "version": "v2.8.4 (Auto-VIP)",
     "category": "AI Assistant",
-    "description": "Smart Voice, Screen Vision & Built-in App Studio",
+    "description": "Smart Voice, Screen Vision, App Studio & Instant Auto-VIP Unlock",
     "icon": "./icons/sagor-ai.png",
     "apkUrl": "https://github.com/lxariyan01608872287-dotcom/SagorAI-Updates/releases/latest/download/SagorAI.apk"
+  },
+  {
+    "name": "SADIYA AI",
+    "version": "v2.8.4 (Auto-VIP)",
+    "category": "AI Assistant",
+    "description": "Royal Rose-Gold AI Assistant, Voice & Instant bKash/Nagad Auto-VIP",
+    "icon": "./icons/sadiya-ai.png",
+    "apkUrl": "https://github.com/lxariyan01608872287-dotcom/SadiyaAI/releases/latest/download/SadiyaAI.apk"
   },
   {
     "name": "SAGOR • FF PRO PANEL",
