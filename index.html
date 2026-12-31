@@ -759,7 +759,7 @@ window.editAbout = function() {
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const ADMIN_EMAIL = "lxariyan01608872287@gmail.com";
   const firebaseConfig = {
@@ -788,7 +788,7 @@ window.editAbout = function() {
       return;
     }
     try {
-      const res = await signInWithPopup(auth, provider);
+      const res = await signInWithRedirect(auth, provider);
       if (res.user.email !== ADMIN_EMAIL) {
         await signOut(auth);
         alert("Access Denied: Only SK SAGOR Admin can login!");
