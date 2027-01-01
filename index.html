@@ -776,7 +776,7 @@ window.editAbout = function() {
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
 
-  onAuthStateChanged(auth, (user) => {
+  /* local persistence */ onAuthStateChanged(auth, (user) => {
     const ok = user && user.email === ADMIN_EMAIL;
     document.body.classList.toggle("admin-mode", Boolean(ok));
   });
@@ -800,5 +800,27 @@ window.editAbout = function() {
     }
   };
 </script>
+
+<script>
+(function(){
+  try {
+    if (localStorage.getItem('sagor_admin_persist') === '1') {
+      document.documentElement.classList.add('admin-persisted');
+    }
+    window.addEventListener('DOMContentLoaded', function(){
+      var obs = new MutationObserver(function(){
+        var adminBtns = document.querySelectorAll('#adminBar, .admin-only, [onclick*="openAdd"], [onclick*="editAbout"], [onclick*="replaceAppShots"]');
+        if (localStorage.getItem('sagor_admin_persist') === '1') {
+          adminBtns.forEach(function(el){
+            if (el.style.display === 'none') el.style.display = '';
+          });
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    });
+  } catch(e){}
+})();
+</script>
+
 </body>
 </html>
